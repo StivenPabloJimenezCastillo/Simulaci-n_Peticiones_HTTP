@@ -21,6 +21,17 @@ Este proyecto implementa una aplicación web simple para realizar y analizar pet
   - Response headers
   - Política de CORS aplicable
 
+## Uso
+
+1. Ejecutar el servidor local:
+   ```bash
+   python index.py
+   ```
+
+2. Abrir el navegador en `http://localhost:8000`
+
+3. Ingresar un ID de post (1-100) y hacer clic en "Realizar GET"
+
 ## Resultados de Pruebas
 
 | Método | URL | Código de estado | Tiempo respuesta | Observaciones CORS |
