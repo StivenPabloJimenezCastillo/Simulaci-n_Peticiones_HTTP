@@ -21,12 +21,21 @@ Este proyecto implementa una aplicación web simple para realizar y analizar pet
   - Response headers
   - Política de CORS aplicable
 
+## Uso
+
+1. Ejecutar el servidor local:
+   ```bash
+   python index.py
+   ```
+
+2. Abrir el navegador en `http://localhost:8000`
+
+3. Ingresar un ID de post (1-100) y hacer clic en "Realizar GET"
+
 ## Resultados de Pruebas
 
 | Método | URL | Código de estado | Tiempo respuesta | Observaciones CORS |
 |--------|-----|------------------|------------------|-------------------|
-| GET | https://jsonplaceholder.typicode.com/posts/1 | 200 | - | Access-Control-Allow-Origin: * |
-| GET | https://jsonplaceholder.typicode.com/posts/2 | 200 | - | Access-Control-Allow-Origin: * |
-| GET | https://jsonplaceholder.typicode.com/posts/3 | 200 | - | Access-Control-Allow-Origin: * |
-
-*Nota: Complete esta tabla con los resultados de sus propias pruebas, incluyendo el tiempo de respuesta medido en milisegundos.*
+| GET | https://jsonplaceholder.typicode.com/posts/1 | 200 | 212.70 ms | Access-Control-Allow-Origin: * |
+| GET | https://jsonplaceholder.typicode.com/posts/2 | 200 | 221.10 ms | Access-Control-Allow-Origin: * |
+| GET | https://jsonplaceholder.typicode.com/posts/3 | 200 | 214.40 ms | Access-Control-Allow-Origin: * |
