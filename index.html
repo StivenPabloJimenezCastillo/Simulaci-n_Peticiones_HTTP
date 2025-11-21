@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Simulación de Peticiones HTTP</title>
+</head>
+<body>
+  <h1>Prueba de Peticiones HTTP</h1>
+  <label for="postId">ID del post:</label>
+  <input type="number" id="postId" value="1" min="1" placeholder="Ingresa el ID">
+  <button id="btnGet">Realizar GET</button>
+  <div id="resultado"></div>
+
+  <script>
+    document.getElementById('btnGet').addEventListener('click', function() {
+      const id = document.getElementById('postId').value;
+      const url = `https://jsonplaceholder.typicode.com/posts/${id}`;
+      const method = 'GET';
+      const startTime = performance.now();
+
+      console.log('URL solicitada:', url);
+      console.log('Método usado:', method);
+
+      fetch(url)
+        .then(response => {
+          const endTime = performance.now();
+          const responseTime = endTime - startTime;
+
+          console.log('Tiempo de respuesta:', responseTime.toFixed(2) + ' ms');
+          console.log('Código de estado:', response.status);
+
+          // Collect request headers (note: fetch doesn't expose all request headers)
+          let requestHeadersHtml = '<ul>';
+          requestHeadersHtml += '<li>Accept: application/json, text/plain, */*</li>';
+          requestHeadersHtml += '<li>User-Agent: ' + navigator.userAgent + '</li>';
+          requestHeadersHtml += '</ul>';
+
+          // Collect response headers
+          let responseHeadersHtml = '<ul>';
+          for (let [key, value] of response.headers) {
+            console.log(`${key}: ${value}`);
+            responseHeadersHtml += `<li>${key}: ${value}</li>`;
+          }
+          responseHeadersHtml += '</ul>';
+
+          // Check for CORS headers
+          const corsOrigin = response.headers.get('Access-Control-Allow-Origin');
+          const corsMethods = response.headers.get('Access-Control-Allow-Methods');
+          const corsHeaders = response.headers.get('Access-Control-Allow-Headers');
+          console.log('Política de CORS aplicable:');
+          console.log('Access-Control-Allow-Origin:', corsOrigin || 'No especificado');
+          console.log('Access-Control-Allow-Methods:', corsMethods || 'No especificado');
+          console.log('Access-Control-Allow-Headers:', corsHeaders || 'No especificado');
+
+          let corsHtml = '<ul>';
+          corsHtml += `<li>Access-Control-Allow-Origin: ${corsOrigin || 'No especificado'}</li>`;
+          corsHtml += `<li>Access-Control-Allow-Methods: ${corsMethods || 'No especificado'}</li>`;
+          corsHtml += `<li>Access-Control-Allow-Headers: ${corsHeaders || 'No especificado'}</li>`;
+          corsHtml += '</ul>';
+
+          // Create table
+          let table = '<table border="1" style="border-collapse: collapse; width: 100%;">';
+          table += '<tr><th style="padding: 8px;">Campo</th><th style="padding: 8px;">Valor</th></tr>';
+          table += `<tr><td style="padding: 8px;"><strong>URL solicitada</strong></td><td style="padding: 8px;">${url}</td></tr>`;
+          table += `<tr><td style="padding: 8px;"><strong>Método usado</strong></td><td style="padding: 8px;">${method}</td></tr>`;
+          table += `<tr><td style="padding: 8px;"><strong>Tiempo de respuesta</strong></td><td style="padding: 8px;">${responseTime.toFixed(2)} ms</td></tr>`;
+          table += `<tr><td style="padding: 8px;"><strong>Código de estado</strong></td><td style="padding: 8px;">${response.status}</td></tr>`;
+          table += `<tr><td style="padding: 8px;"><strong>Request headers</strong></td><td style="padding: 8px;">${requestHeadersHtml}</td></tr>`;
+          table += `<tr><td style="padding: 8px;"><strong>Response headers</strong></td><td style="padding: 8px;">${responseHeadersHtml}</td></tr>`;
+          table += `<tr><td style="padding: 8px;"><strong>Política de CORS aplicable</strong></td><td style="padding: 8px;">${corsHtml}</td></tr>`;
+          table += '</table>';
+
+          return response.json().then(data => {
+            // Display JSON and table
+            document.getElementById('resultado').innerHTML = '<h3>Respuesta JSON:</h3><pre>' + JSON.stringify(data, null, 2) + '</pre><br>' + table;
+          });
+        })
+        .catch(error => {
+          console.error('Error:', error);
+          document.getElementById('resultado').innerHTML = 'Error: ' + error.message;
+        });
+    });
+  </script>
+</body>
+</html>
